@@ -1,0 +1,190 @@
+{% extends "admin/layout.html" %}
+
+{% block title %}Kitaplar | Admin{% endblock %}
+
+{% block extra_css %}
+<style>
+    .books-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 30px;
+    }
+
+    .book-card {
+        cursor: pointer;
+    }
+
+    .book-title {
+        font-size: 20px;
+        line-height: 1.3;
+    }
+
+    .book-author {
+        margin-bottom: 10px;
+        text-transform: none;
+        font-weight: 600;
+    }
+
+    .book-desc {
+        font-size: 14px;
+        color: #6C757D;
+        text-transform: none;
+    }
+
+    .book-stats {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+    }
+
+    .modal-content {
+        background: white;
+        padding: 30px;
+        border-radius: 18px;
+        max-width: 500px;
+        width: 90%;
+        position: relative;
+    }
+
+    .modal-close {
+        position: absolute;
+        right: 20px;
+        top: 15px;
+        font-size: 24px;
+        cursor: pointer;
+    }
+
+    .modal-author {
+        color: #667eea;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .modal-stats {
+        display: flex;
+        gap: 20px;
+        margin: 20px 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div>
+        <h1 class="page-title">📖 Kitaplar</h1>
+        <p class="page-breadcrumb">Admin / Kitaplar</p>
+    </div>
+</div>
+
+<!-- Books Grid -->
+<div class="books-grid">
+
+    {% for book in books %}
+    <div class="stat-card book-card"
+         onclick="openBookModal(
+            '{{ book.title }}',
+            '{{ book.author }}',
+            `{{ book.description }}`,
+            {{ book.likes|length }},
+            {{ book.comments|length }},
+            '{{ url_for("admin_comments") }}'
+         )">
+
+        <div class="stat-header">
+            <div class="stat-icon-wrapper">📘</div>
+            <span class="stat-badge">
+                {{ book.uploaded_date.strftime('%d %b %Y') }}
+            </span>
+        </div>
+
+        <div class="stat-info">
+            <h3 class="book-title">{{ book.title }}</h3>
+            <p class="book-author">{{ book.author }}</p>
+            <p class="book-desc">
+                {{ book.description[:90] }}{% if book.description|length > 90 %}...{% endif %}
+            </p>
+        </div>
+
+        <div class="book-stats">
+            <span>❤️ {{ book.likes|length }}</span>
+            <span>💬 {{ book.comments|length }}</span>
+        </div>
+
+        <div style="display:flex; gap:10px; margin-top:20px;">
+            <a href="{{ url_for('admin_comments') }}"
+               class="sidebar-btn"
+               onclick="event.stopPropagation()">
+                💬 Yorumlar
+            </a>
+
+            <a href="{{ url_for('admin_add_book') }}"
+               class="sidebar-btn danger"
+               onclick="event.stopPropagation()">
+                ✏️ Düzenle
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+
+    {% if books|length == 0 %}
+        <p>Henüz kitap eklenmedi.</p>
+    {% endif %}
+
+</div>
+
+<!-- BOOK MODAL -->
+<div id="bookModal" class="modal-overlay" onclick="closeBookModal(event)">
+    <div class="modal-content">
+        <span class="modal-close" onclick="closeBookModal()">×</span>
+
+        <h2 id="modalTitle"></h2>
+        <p class="modal-author" id="modalAuthor"></p>
+        <p id="modalDescription"></p>
+
+        <div class="modal-stats">
+            <span id="modalLikes">❤️ 0</span>
+            <span id="modalComments">💬 0</span>
+        </div>
+
+        <a id="modalCommentsBtn" class="sidebar-btn">
+            💬 Yorumları Gör
+        </a>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function openBookModal(title, author, description, likes, comments, commentsUrl) {
+    document.getElementById('modalTitle').innerText = title;
+    document.getElementById('modalAuthor').innerText = author;
+    document.getElementById('modalDescription').innerText = description;
+    document.getElementById('modalLikes').innerText = '❤️ ' + likes;
+    document.getElementById('modalComments').innerText = '💬 ' + comments;
+    document.getElementById('modalCommentsBtn').href = commentsUrl;
+
+    document.getElementById('bookModal').style.display = 'flex';
+}
+
+function closeBookModal(e) {
+    if (!e || e.target.id === 'bookModal') {
+        document.getElementById('bookModal').style.display = 'none';
+    }
+}
+</script>
+{% endblock %}

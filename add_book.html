@@ -1,0 +1,69 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div>
+        <h1 class="page-title">➕ Kitap Ekle</h1>
+        <p class="page-breadcrumb">Admin / Kitap Ekle</p>
+    </div>
+</div>
+
+<!-- Add Book Card -->
+<div class="activity-section">
+
+    <div class="section-header">
+        <h2 class="section-title">Yeni Kitap Bilgileri</h2>
+    </div>
+
+    <form method="POST" enctype="multipart/form-data" style="max-width:700px;">
+
+        <!-- Kitap Adı -->
+        <div style="margin-bottom:20px;">
+            <label>Kitap Adı</label>
+            <input type="text" name="title" required
+                   style="width:100%; padding:14px; border-radius:12px; border:1px solid #ddd;">
+        </div>
+
+        <!-- Yazar -->
+        <div style="margin-bottom:20px;">
+            <label>Yazar</label>
+            <input type="text" name="author" required
+                   style="width:100%; padding:14px; border-radius:12px; border:1px solid #ddd;">
+        </div>
+
+        <!-- Açıklama -->
+        <div style="margin-bottom:20px;">
+            <label>Açıklama</label>
+            <textarea name="description" rows="4"
+                      style="width:100%; padding:14px; border-radius:12px; border:1px solid #ddd;"></textarea>
+        </div>
+
+        <!-- Dosya -->
+        <div style="margin-bottom:30px;">
+            <label>Kitap Dosyası (PDF)</label>
+            <input type="file" name="file" required
+                   style="width:100%; padding:12px; background:#f8f9fa; border-radius:12px;">
+        </div>
+
+        <!-- Buttons -->
+        <div style="display:flex; gap:15px;">
+            <button type="submit"
+                    class="sidebar-btn"
+                    style="width:auto; padding:14px 30px;">
+                ✅ Kitabı Ekle
+            </button>
+
+            <a href="{{ url_for('admin_books') }}"
+               class="sidebar-btn danger"
+               style="width:auto; padding:14px 30px; text-decoration:none;">
+                ❌ Vazgeç
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

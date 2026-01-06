@@ -1,0 +1,69 @@
+{% extends "layout.html" %}
+{% set active='home' %}
+
+{% block title %}Ana Sayfa{% endblock %}
+
+{% block content %}
+
+<!-- Sidebar Menüsü (Home Sayfası için) -->
+<nav class="home-sidebar">
+    <ul>
+        <li><a href="{{ url_for('books') }}">Tüm Kitaplar</a></li>
+        <li><a href="{{ url_for('authors') }}">Yazarlar</a></li>
+        {% if not current_user.is_authenticated %}
+            <li><a href="{{ url_for('login') }}">Giriş Yap</a></li>
+            <li><a href="{{ url_for('register') }}">Kayıt Ol</a></li>
+        {% else %}
+            <li><a href="{{ url_for('logout') }}">Çıkış</a></li>
+        {% endif %}
+    </ul>
+</nav>
+
+<div class="header">
+    <h1>Hoş Geldiniz! 👋</h1>
+    <p>Kitap koleksiyonunuzu keşfedin ve okuma deneyiminizi zenginleştirin</p>
+    <div class="ataturk-quote">
+        "Hayatta en hakiki mürşit ilimdir, fendir."
+        <div class="quote-author">- Mustafa Kemal Atatürk</div>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">📚</div>
+        <div class="stat-info">
+            <h3>{{ total_books }}</h3>
+            <p>Toplam Kitap</p>
+        </div>
+    </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon teal">📝</div>
+        <div class="stat-info">
+            <h3>{{ total_reviews }}</h3>
+            <p>Değerlendirme</p>
+        </div>
+    </div>
+</div>
+
+<div class="section-header">
+    <h2>🆕 Yeni Eklenenler</h2>
+    <a href="{{ url_for('books') }}" class="view-all">Tümünü Gör →</a>
+</div>
+
+<div class="book-grid">
+    {% for book in books %}
+    <div class="book-card">
+        <div class="book-cover">
+            <img src="{{ book.cover_url }}" alt="Kitap">
+            {% if book.is_new %}<span class="book-badge new">Yeni</span>{% endif %}
+        </div>
+        <div class="book-info">
+            <h4>{{ book.title }}</h4>
+            <p class="book-author">{{ book.author.name }}</p>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

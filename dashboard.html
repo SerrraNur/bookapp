@@ -1,0 +1,76 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div>
+        <h1 class="page-title">📊 Dashboard</h1>
+        <p class="page-breadcrumb">Ana Sayfa / Dashboard</p>
+    </div>
+    <div class="current-time">
+        <div class="time-label">Bugün</div>
+        <div class="time-value">{{ now }}</div>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <div class="stat-header">
+            <div class="stat-icon-wrapper">📚</div>
+            <span class="stat-badge">Toplam</span>
+        </div>
+        <div class="stat-info">
+            <h3>{{ total_books }}</h3>
+            <p>Kitap</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <div class="stat-icon-wrapper">💬</div>
+            <span class="stat-badge">Toplam</span>
+        </div>
+        <div class="stat-info">
+            <h3>{{ total_comments }}</h3>
+            <p>Yorum</p>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-header">
+            <div class="stat-icon-wrapper">❤️</div>
+            <span class="stat-badge">Toplam</span>
+        </div>
+        <div class="stat-info">
+            <h3>{{ total_likes }}</h3>
+            <p>Beğeni</p>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="activity-section">
+    <div class="section-header">
+        <h2 class="section-title">📌 Son Aktiviteler</h2>
+    </div>
+
+    <ul class="activity-list">
+        {% for book in recent_books %}
+        <li class="activity-item">
+            <div class="activity-icon blue">📚</div>
+            <div class="activity-content">
+                <div class="activity-text">
+                    Yeni kitap eklendi: <strong>{{ book.title }}</strong>
+                </div>
+                <div class="activity-time">
+                    {{ book.uploaded_date.strftime('%d.%m.%Y') }}
+                </div>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endblock %}

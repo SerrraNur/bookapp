@@ -1,0 +1,25 @@
+{% extends "layout.html" %}
+{% set active='authors' %}
+
+{% block title %}Yazarlar{% endblock %}
+
+{% block content %}
+<div class="header">
+    <h1>✍️ Tüm Yazarlar</h1>
+    <p>Kütüphanenizdeki yazarları keşfedin ve kitaplarına göz atın.</p>
+</div>
+
+<div class="author-grid">
+    {% for author in authors %}
+    <div class="author-card">
+        <div class="author-avatar">{{ author.name[0] }}</div>
+        <div class="author-info">
+            <h4>{{ author.name }}</h4>
+            <p>{{ author.bio }}</p>
+        </div>
+    </div>
+    {% else %}
+    <p>Henüz yazar eklenmemiş.</p>
+    {% endfor %}
+</div>
+{% endblock %}

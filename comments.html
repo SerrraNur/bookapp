@@ -1,0 +1,59 @@
+{% extends "admin/layout.html" %}
+
+{% block content %}
+
+<!-- Top Bar -->
+<div class="top-bar">
+    <div>
+        <h1 class="page-title">💬 Yorumlar</h1>
+        <p class="page-breadcrumb">Admin / Yorumlar</p>
+    </div>
+</div>
+
+<!-- Comments Section -->
+<div class="activity-section">
+
+    <div class="section-header">
+        <h2 class="section-title">Tüm Yorumlar</h2>
+    </div>
+
+    {% if comments %}
+        <ul class="activity-list">
+            {% for comment in comments %}
+            <li class="activity-item">
+                <div class="activity-icon pink">💬</div>
+
+                <div class="activity-content">
+                    <div class="activity-text">
+                        <strong>{{ comment.user.username }}</strong>
+                        →
+                        <em>{{ comment.book.title }}</em>
+                    </div>
+
+                    <div style="margin: 8px 0; color:#444;">
+                        {{ comment.content }}
+                    </div>
+
+                    <div class="activity-time">
+                        {{ comment.created_at.strftime('%d.%m.%Y %H:%M') }}
+                    </div>
+                </div>
+
+                <!-- Delete Button -->
+                <form method="POST"
+                      action="{{ url_for('admin_delete_comment', comment_id=comment.id) }}"
+                      onsubmit="return confirm('Yorumu silmek istiyor musun?')">
+                    <button class="sidebar-btn danger" style="width:auto; padding:8px 14px;">
+                        🗑 Sil
+                    </button>
+                </form>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Henüz yorum yok.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}
